@@ -15,7 +15,7 @@
 {% endfor %}
 {% if gallery_count == 0 %}
   <article class="portfolio-card portfolio-placeholder{% if include.large == 'true' %} portfolio-card-large{% endif %}" data-category="{{ include.category | escape }}" aria-label="Galeria {{ include.title | escape }}: fotos em breve">
-    <img src="{{ include.placeholder | relative_url | escape }}" alt="Arte provisória para {{ include.title | escape }}" loading="lazy" decoding="async">
+    <img src="{{ include.placeholder | relative_url | escape }}?v=20261213a" alt="Arte provisória para {{ include.title | escape }}" loading="lazy" decoding="async">
     <span class="portfolio-caption"><span>{{ include.label | escape }}</span><strong>{{ include.title | escape }}</strong></span>
   </article>
 {% endif %}
