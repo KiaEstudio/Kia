@@ -38,3 +38,7 @@ A imagem de abertura está em `assets/hero-kia.jpeg` e o retrato em `assets/thal
 `index.html` usa `_includes/portfolio-group.html` para percorrer os `site.static_files` do Jekyll. Apenas imagens com as extensões acima, na pasta de cada grupo, são exibidas. Se uma pasta não tiver fotos, aparece uma arte SVG provisória identificada como tal. O filtro e o lightbox continuam em `script.js`; a rolagem usa âncoras nativas. Os links de WhatsApp recebem o serviço ou pacote escolhido e o formulário abre a mensagem pronta para o visitante confirmar o envio.
 
 Para testar o resultado completo localmente é preciso executar um build Jekyll ou verificar o site no GitHub Pages, pois abrir o HTML diretamente não processa os comandos `{% ... %}`. Em um projeto futuro com outro nome de repositório, atualize `baseurl` em `_config.yml`.
+
+## Exemplo ao vivo
+
+`/exemplo-galeria/` é uma demonstração separada do portfólio principal. Ela lê quatro arquivos de duas pastas em `assets/portfolio/exemplo-galeria/` usando o mesmo include da galeria real. As duas fotos fornecidas para a abertura e o perfil foram repetidas apenas para ilustrar múltiplos cards, filtros e lightbox; não são quatro trabalhos distintos. A página não é indexada e não aparece na navegação do site.
