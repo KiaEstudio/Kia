@@ -1,0 +1,5 @@
+title: Kia Estúdio
+url: "https://kiaestudio.github.io"
+baseurl: "/Kia"
+exclude:
+  - README.md

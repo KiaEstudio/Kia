@@ -1,46 +1,40 @@
-# Kia Estúdio — site para GitHub Pages
+# Kia Estúdio — GitHub Pages
 
-Site estático responsivo em HTML, CSS e JavaScript puro. Não requer build, npm, framework ou backend. Todos os arquivos internos são referenciados por caminhos relativos `./` para funcionar em `https://hewertonangelo.github.io/KiaStudio/`.
+Site do Kia Estúdio em HTML, CSS e JavaScript, publicado em `https://kiaestudio.github.io/Kia/`. A página usa Jekyll, que já é suportado pelo GitHub Pages quando a origem é uma branch. O Jekyll monta automaticamente a galeria a partir das fotos nas pastas abaixo. Não há servidor, banco de dados ou token de API para manter.
 
-## Estrutura
+## Publicar esta versão
 
-```text
-KiaStudio/
-├── index.html             Conteúdo, seções, textos e links
-├── styles.css             Identidade visual e responsividade
-├── script.js              Menu, abas, filtros, lightbox e WhatsApp
-└── assets/                Favicon e artes provisórias em SVG
-```
+1. Envie **o conteúdo desta pasta `KiaStudio/`** para a raiz da branch `main` do repositório `KiaEstudio/Kia`. Os arquivos `index.html`, `styles.css`, `script.js`, `_config.yml`, a pasta `_includes/` e a pasta `assets/` devem ficar lado a lado na raiz.
+2. **Exclua o arquivo `.nojekyll` que está no repositório atual.** Ele impede que o GitHub Pages interprete as instruções que criam os cards automaticamente.
+3. Em **Settings → Pages**, use **Deploy from a branch**, branch `main` e pasta `/ (root)`. O `index.html` começa com front matter do Jekyll e `_config.yml` define o subdiretório `/Kia`.
+4. Depois do processamento, confira `https://kiaestudio.github.io/Kia/`, a capa em `/Kia/assets/hero-kia.jpeg` e o retrato em `/Kia/assets/thalita-greyce.jpeg`.
 
-## Publicação no repositório atual
+Copiar só `index.html`, `styles.css` e `script.js` deixa as fotos quebradas. É preciso enviar as pastas, inclusive os arquivos SVG provisórios e os dois JPEG recebidos.
 
-1. Extraia o ZIP. Copie **o conteúdo da pasta `KiaStudio`** para a raiz da branch usada pelo GitHub Pages no repositório `hewertonangelo/KiaStudio`. O `index.html` deve ficar na raiz, ao lado de `styles.css`, `script.js` e da pasta `assets`.
-2. Substitua os três arquivos de código existentes e adicione a pasta `assets`. Os arquivos antigos que não são citados pelo novo `index.html` podem permanecer, mas não são necessários para o funcionamento do site.
-3. Em **Settings → Pages**, confira se a origem aponta para a branch e pasta onde está o `index.html` (por exemplo, `main` e `/ (root)`). Depois da publicação, abra `https://hewertonangelo.github.io/KiaStudio/` e atualize a página sem cache.
-4. O site usa âncoras (`#sobre`, `#servicos`, `#portfolio`, `#contato`) dentro de uma página. Não há roteador ou regras extras de servidor.
+## Adicionar fotos ao portfólio
 
-## Substituir as artes provisórias
+Envie uma ou várias fotos diretamente para a pasta do projeto. Após o commit, o GitHub Pages reconstrói a página: cada arquivo vira um card na categoria correta, abre no lightbox e substitui a arte provisória daquela pasta. **Não é necessário editar `index.html` nem preencher um manifesto.** As pastas têm `.gitkeep` para permanecerem no GitHub mesmo sem fotografias.
 
-As imagens SVG são placeholders de design, identificadas visualmente. **Não representam fotografias de clientes nem a aparência real de Thalita.** Antes de divulgar o site, inclua fotos autorizadas, otimizadas em `.webp` ou `.avif`, na pasta `assets/` e atualize os atributos `src` e `alt` em `index.html`:
+| Marca ou tipo de trabalho | Pasta no repositório |
+| --- | --- |
+| Track & Field | `assets/portfolio/marcas/track-field/` |
+| Panda Pool | `assets/portfolio/marcas/panda-pool/` |
+| Lojão dos Presentes Janga | `assets/portfolio/marcas/lojao-dos-presentes-janga/` |
+| Talentos | `assets/portfolio/marcas/talentos/` |
+| Psicologia Solaris | `assets/portfolio/marcas/psicologia-solaris/` |
+| Casamentos e eventos | `assets/portfolio/casamentos-eventos/` |
+| Eventos sociais | `assets/portfolio/eventos-sociais/` |
+| Retratos com essência | `assets/portfolio/ensaios/retratos-com-essencia/` |
+| Ensaios de 15 anos | `assets/portfolio/ensaios/15-anos/` |
+| Design publicitário | `assets/portfolio/design-publicitario/` |
+| Social media | `assets/portfolio/social-media/` |
 
-- Capa: `./assets/hero-editorial.svg` → foto real, por exemplo `./assets/capa.webp`.
-- Fundadora: `./assets/thalita-placeholder.svg` → foto de Thalita.
-- Portfólio: oito arquivos `./assets/portfolio-*.svg` → fotos/peças reais correspondentes. Mantenha `data-category`, `data-title` e `data-caption` dos botões de cada projeto coerentes com a imagem.
+**Formatos aceitos:** `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif` (a extensão pode estar em maiúsculas). Use nomes simples, como `panda-pool-campanha-01.webp`, e comprima as fotos antes do envio. Arquivos HEIC/RAW não são exibidos: exporte para JPEG ou WebP. Para trocar uma foto, substitua ou remova o arquivo antigo na mesma pasta. Os cards seguem a ordem dos arquivos no build; nomes com `01-`, `02-` ajudam a organizá-los.
 
-O lightbox usa automaticamente a mesma imagem do card. Não é preciso cadastrar cada foto no JavaScript. Os atributos `width` e `height` podem ser ajustados à proporção real para evitar deslocamento no carregamento. Reduza o tamanho dos arquivos antes de publicar; a página não depende de servidores de imagens externos.
+A imagem de abertura está em `assets/hero-kia.jpeg` e o retrato em `assets/thalita-greyce.jpeg`. Esses arquivos são fixos: substitua-os pelos mesmos nomes se desejar trocá-los. O texto do perfil da Thalita está na seção `#sobre` do `index.html`.
 
-## Editar serviços e pacotes
+## Como funciona
 
-- Cada serviço é um link em `index.html` com `data-wa-service="Nome do serviço"`. O JavaScript inclui esse nome na mensagem do WhatsApp.
-- Os pacotes têm uma lista `<ul>` de entregáveis e um comentário `EDITE AQUI` em cada card. Os itens atuais são descrições genéricas; ajuste duração, entregáveis, condições e preços somente quando aprovados. `data-wa-package` inclui o pacote escolhido na mensagem.
-- A seção de clientes apresenta os nomes informados para o projeto. Use marcas e imagens somente com as permissões adequadas.
-- O formulário monta uma mensagem e abre o WhatsApp: **não armazena nem envia dados a um servidor**. O visitante ainda precisa confirmar o envio no aplicativo.
+`index.html` usa `_includes/portfolio-group.html` para percorrer os `site.static_files` do Jekyll. Apenas imagens com as extensões acima, na pasta de cada grupo, são exibidas. Se uma pasta não tiver fotos, aparece uma arte SVG provisória identificada como tal. O filtro e o lightbox continuam em `script.js`; a rolagem usa âncoras nativas. Os links de WhatsApp recebem o serviço ou pacote escolhido e o formulário abre a mensagem pronta para o visitante confirmar o envio.
 
-## Funcionamento e acessibilidade
-
-- Menu fixo e âncoras com rolagem nativa e compensação da altura do cabeçalho.
-- Menu mobile não altera o `overflow` da página. O lightbox usa `<dialog>` nativo e sempre remove o bloqueio de rolagem no evento `close` (inclusive ao fechar com Escape).
-- Abas navegáveis com setas, Home e End; filtros com `aria-pressed`; foco visível e preferência de movimento reduzido respeitada.
-- Sem JavaScript, os três painéis de serviços continuam visíveis e os links de WhatsApp oferecem contato genérico. O formulário e a galeria interativa dependem de JavaScript.
-
-Para abrir localmente, use um servidor estático na pasta **acima** de `KiaStudio`, por exemplo `python3 -m http.server 8000`, e acesse `http://localhost:8000/KiaStudio/`.
+Para testar o resultado completo localmente é preciso executar um build Jekyll ou verificar o site no GitHub Pages, pois abrir o HTML diretamente não processa os comandos `{% ... %}`. Em um projeto futuro com outro nome de repositório, atualize `baseurl` em `_config.yml`.

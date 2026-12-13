@@ -103,6 +103,7 @@ const lightboxImage = document.getElementById("lightbox-image");
 let previousFocus = null;
 
 portfolioCards.forEach((card) => {
+  if (card.classList.contains("portfolio-placeholder")) return;
   card.addEventListener("click", () => {
     const sourceImage = card.querySelector("img");
     if (typeof lightbox.showModal !== "function") {
