@@ -76,7 +76,7 @@ img { max-width: 100%; }
 .hero-description { max-width: 550px; margin: 29px 0 0; color: var(--ink-soft); font-size: clamp(14px, 1.25vw, 17px); line-height: 1.8; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: 31px; }
 .hero-footnote { display: flex; align-items: center; gap: 11px; margin-top: 55px; color: var(--muted); font-size: 12px; }
-.asterisk { color: var(--clay); font-size: 27px; line-height: 1; }
+.asterisk { width: 24px; height: 24px; flex: 0 0 24px; color: var(--clay); }
 .hero-visual { position: relative; width: 100%; min-width: 0; margin: 0; padding: 0 25px 0 14px; animation: arrive .95s .12s ease-out both; }
 .hero-image-wrap { overflow: hidden; position: relative; width: 100%; aspect-ratio: 4/5; max-height: 690px; border-radius: 46% 46% 2px 2px; background: var(--olive); box-shadow: 18px 21px 0 #e9e3d9; }
 .hero-image-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
@@ -104,8 +104,9 @@ img { max-width: 100%; }
 .about-cards { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: 18px; }
 .meaning-card { position: relative; display: flex; flex-direction: column; overflow: hidden; min-height: 545px; padding: clamp(32px, 4vw, 58px); background: var(--olive); color: white; }
 .card-number { font-size: 10px; font-weight: 700; letter-spacing: .19em; }
-.meaning-leaf { position: absolute; right: 29px; top: 20px; color: rgba(255,255,255,.16); font: 300 220px/1 var(--serif); }
-.meaning-card blockquote { position: relative; max-width: 430px; margin: auto 0 44px; font: 400 clamp(43px, 4.1vw, 69px)/.94 var(--serif); letter-spacing: -.035em; }
+.meaning-leaf { position: absolute; z-index: 0; right: 25px; top: 24px; width: 160px; height: 160px; color: rgba(255,255,255,.16); pointer-events: none; }
+.meaning-card > .card-number, .meaning-card > blockquote, .meaning-card > p { position: relative; z-index: 1; }
+.meaning-card blockquote { max-width: 430px; margin: auto 0 44px; font: 400 clamp(43px, 4.1vw, 69px)/.94 var(--serif); letter-spacing: -.035em; }
 .meaning-card blockquote em { color: #e7c5a9; }
 .meaning-card p { max-width: 490px; margin: 0; color: #e5e8dd; font-size: 13px; line-height: 1.85; }
 .meaning-card p strong { color: white; }
@@ -163,6 +164,7 @@ img { max-width: 100%; }
 .package-featured .package-index, .package-featured > p, .package-featured .package-includes ul { color: #e6e9dc; }
 .package-featured .package-includes > span { border-color: rgba(255,255,255,.28); }
 .featured-label { position: absolute; top: 0; right: 0; padding: 11px 14px; background: #e8c4a5; color: var(--ink); font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+.featured-label svg { display: inline-block; width: 11px; height: 11px; margin-left: 3px; vertical-align: -2px; }
 .package-note { margin: 22px 0 0; color: #777067; font-size: 12px; text-align: center; }
 
 /* Portfolio */
@@ -199,7 +201,7 @@ img { max-width: 100%; }
 .contact-channels a > span:last-child { font-size: 20px; }
 .contact-form { display: flex; flex-direction: column; min-width: 0; padding: clamp(28px, 4vw, 57px); background: #f3eee7; color: var(--ink); }
 .form-kicker { display: flex; justify-content: space-between; align-items: center; color: var(--olive); font-size: 10px; font-weight: 700; letter-spacing: .17em; }
-.form-kicker span { color: var(--clay); font-size: 25px; }
+.form-kicker svg { width: 24px; height: 24px; flex: 0 0 24px; color: var(--clay); }
 .contact-form h3 { margin: 38px 0 32px; font: 500 clamp(45px, 4.1vw, 65px)/.94 var(--serif); letter-spacing: -.04em; }
 .contact-form label { margin: 0 0 8px; font-size: 12px; font-weight: 700; }
 .contact-form label span { color: var(--clay-dark); }
@@ -347,6 +349,7 @@ img { max-width: 100%; }
   .proof-brand { font-size: 22px; }
   .about-cards { gap: 12px; }
   .meaning-card { padding: 30px; min-height: 455px; }
+  .meaning-leaf { top: 20px; right: 20px; width: 105px; height: 105px; color: rgba(255,255,255,.13); }
   .meaning-card blockquote { font-size: 51px; margin-bottom: 28px; }
   .meaning-card p { font-size: 12px; }
   .founder-card { grid-template-columns: 1fr; }
