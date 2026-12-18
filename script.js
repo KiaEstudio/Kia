@@ -95,7 +95,7 @@ function updatePortfolio() {
     if (!matches.includes(card)) card.hidden = true;
   });
   const shown = Math.min(matches.length, visibleCount);
-  portfolioCount.textContent = `Exibindo ${shown} de ${matches.length} projetos`;
+  portfolioCount.textContent = `Mostrando ${shown} de ${matches.length}`;
   portfolioMore.hidden = shown >= matches.length;
 }
 
