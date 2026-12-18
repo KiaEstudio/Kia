@@ -13,17 +13,22 @@ Copiar só `index.html`, `styles.css` e `script.js` deixa as fotos quebradas. É
 
 ## Adicionar fotos ao portfólio
 
-Envie uma ou várias fotos diretamente para a pasta do projeto no GitHub. Após o commit, o GitHub Pages reconstrói a página: a coleção aparece com uma capa e a contagem de fotos; ao abrir, as imagens são mostradas de 12 em 12 e cada uma abre no lightbox. **Não é necessário editar `index.html` nem preencher um manifesto.** A capa é a primeira foto da pasta. Pastas vazias não aparecem no portfólio; sua coleção surgirá quando receber a primeira imagem.
+Envie uma ou várias fotos diretamente para a pasta do projeto no GitHub. Após o commit, o GitHub Pages reconstrói a página: a coleção aparece com uma capa e a contagem de fotos; ao abrir, as imagens são mostradas de 12 em 12 e cada uma abre no lightbox. **Não é necessário editar `index.html` nem preencher um manifesto para acrescentar fotos às coleções abaixo.** Algumas capas foram escolhidas explicitamente em `index.html` para manter uma prévia individual; para trocar a capa, altere o parâmetro `cover` daquele include. Nas demais, a capa é a primeira foto da pasta. Pastas vazias não aparecem no portfólio; sua coleção surgirá quando receber a primeira imagem.
 
 | Marca ou tipo de trabalho | Pasta no repositório |
 | --- | --- |
 | Track & Field | `assets/portfolio/marcas/track-field/` |
 | Panda Pool | `assets/portfolio/marcas/panda-pool/` |
-| Talentos | `assets/portfolio/marcas/talentos/` |
+| Talentosss | `assets/portfolio/marcas/talentos/` |
 | Psicologia Solaris — evento de psicologia | `assets/portfolio/marcas/psicologia-solaris/` |
-| Casamentos e eventos | `assets/portfolio/casamentos-eventos/` |
-| Eventos sociais | `assets/portfolio/eventos-sociais/` |
+| Histórias de amor e casamentos | `assets/portfolio/casamentos-eventos/` |
+| Eventos corporativos e agências | `assets/portfolio/eventos/corporativo/` |
+| Aniversários | `assets/portfolio/eventos/aniversarios/` |
 | Retratos com essência | `assets/portfolio/ensaios/retratos-com-essencia/` |
+| Eliane & Gil | `assets/portfolio/ensaios/externo/eliane-e-gil/` |
+| Elisa & Karina | `assets/portfolio/ensaios/externo/elisa-karina/` |
+| Nicoly | `assets/portfolio/ensaios/externo/nicoly/` |
+| Verner | `assets/portfolio/ensaios/externo/verner/` |
 | Ensaios infantis e família | `assets/portfolio/ensaios/infantil/` |
 | Nosso estúdio | `assets/portfolio/ensaios/nosso-estudio/` |
 | Ensaios de 15 anos | `assets/portfolio/ensaios/15-anos/` |
@@ -32,7 +37,9 @@ Envie uma ou várias fotos diretamente para a pasta do projeto no GitHub. Após 
 
 **Formatos aceitos:** `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif` (a extensão pode estar em maiúsculas). Use nomes simples, como `panda-pool-campanha-01.webp`, e comprima as fotos antes do envio. Arquivos HEIC/RAW não são exibidos: exporte para JPEG ou WebP. Para trocar uma foto, substitua ou remova o arquivo antigo na mesma pasta. Os cards seguem a ordem dos arquivos no build; nomes com `01-`, `02-` ajudam a organizá-los.
 
-O **Lojão dos Presentes Janga** aparece somente na faixa de marcas atendidas; não há coleção nem fotos dessa marca no portfólio. O envio de novas imagens ao Google Drive, por si só, não atualiza este site. Para publicar uma foto nova, envie o arquivo para a pasta correspondente no repositório GitHub. Isso dispara a atualização do GitHub Pages sem reprocessar as fotos que já estão no site.
+O **Lojão dos presente Janga** aparece somente na faixa de marcas atendidas; não há coleção nem fotos dessa marca no portfólio. O envio de novas imagens ao Google Drive, por si só, não atualiza este site. Para publicar uma foto nova, envie o arquivo para a pasta correspondente no repositório GitHub. Isso dispara a atualização do GitHub Pages sem reprocessar as fotos que já estão no site. As fotos desta atualização foram convertidas uma única vez para WebP; mantenha as fotografias separadas, sem montagens, para obter uma prévia por foto.
+
+A pasta **Reconhecimentos** do Drive contém capturas de conversas privadas, portanto não foi publicada automaticamente na galeria. Se desejar uma seção para ela, selecione arquivos sem mensagens pessoais e publique imagens revisadas.
 
 A imagem de abertura está em `assets/hero-kia.jpeg` e o retrato em `assets/thalita-greyce.jpeg`. Esses arquivos são fixos: substitua-os pelos mesmos nomes se desejar trocá-los. O texto do perfil da Thalita está na seção `#sobre` do `index.html`.
 

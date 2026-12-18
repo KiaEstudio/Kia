@@ -92,9 +92,10 @@ img { max-width: 100%; }
 .proof { border-block: 1px solid #dcd6cd; background: var(--paper-deep); }
 .proof-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 136px; padding-block: 24px; }
 .proof-inner > p { flex: 0 0 210px; margin: 0; color: #68615a; font-size: 12px; line-height: 1.5; }
-.proof-items { display: grid; flex: 1; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-.proof-brand { display: flex; align-items: center; min-height: 58px; padding-left: 13px; border-left: 1px solid #cec5b9; font: 500 clamp(18px, 1.6vw, 26px)/1.06 var(--serif); letter-spacing: -.025em; overflow-wrap: anywhere; }
-.proof-brand:nth-child(2n) { color: var(--olive); }
+.proof-items { display: grid; flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 50px); }
+.proof-column { display: grid; align-content: center; gap: 7px; min-width: 0; }
+.proof-brand { display: flex; align-items: center; min-height: 40px; padding-left: 13px; border-left: 1px solid #cec5b9; font: 500 clamp(19px, 1.85vw, 27px)/1.06 var(--serif); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.proof-column:nth-child(2) .proof-brand { color: var(--olive); }
 
 /* About */
 .about-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); gap: 8%; align-items: end; margin-bottom: clamp(50px, 6vw, 85px); }
@@ -312,7 +313,7 @@ img { max-width: 100%; }
   .hero-grid { grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); gap: 32px; }
   .hero h1 { font-size: clamp(54px, 6.2vw, 76px); }
   .hero-sticker { right: -8px; }
-  .proof-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .proof-items { gap: 18px; }
   .about-cards { grid-template-columns: 1fr; }
   .meaning-card { min-height: 420px; }
   .founder-image img { min-height: 430px; }
@@ -376,7 +377,7 @@ img { max-width: 100%; }
   .hero-visual { padding-right: 22px; }
   .hero-sticker { width: 115px; right: -7px; bottom: 12%; }
   .hero-sticker span { font-size: 23px; }
-  .proof-brand { font-size: 22px; }
+  .proof-brand { min-height: 55px; font-size: clamp(17px, 5vw, 22px); }
   .about-cards { gap: 12px; }
   .meaning-card { padding: 30px; min-height: 455px; }
   .meaning-leaf { top: 20px; right: 20px; width: 105px; height: 105px; color: rgba(255,255,255,.13); }
