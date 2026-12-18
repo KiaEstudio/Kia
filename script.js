@@ -82,19 +82,40 @@ document.querySelectorAll("[data-wa-package]").forEach((link) => {
 // from keyboard navigation and from the masonry layout.
 const filterButtons = [...document.querySelectorAll(".filter-button")];
 const portfolioCards = [...document.querySelectorAll(".portfolio-card")];
+const portfolioMore = document.getElementById("portfolio-more");
+const portfolioCount = document.getElementById("portfolio-count");
+const pageSize = 12;
+let visibleCount = pageSize;
+let currentCategory = "all";
+
+function updatePortfolio() {
+  const matches = portfolioCards.filter((card) => currentCategory === "all" || card.dataset.category === currentCategory);
+  matches.forEach((card, index) => { card.hidden = index >= visibleCount; });
+  portfolioCards.forEach((card) => {
+    if (!matches.includes(card)) card.hidden = true;
+  });
+  const shown = Math.min(matches.length, visibleCount);
+  portfolioCount.textContent = `Exibindo ${shown} de ${matches.length} projetos`;
+  portfolioMore.hidden = shown >= matches.length;
+}
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    const category = button.dataset.filter;
+    currentCategory = button.dataset.filter;
+    visibleCount = pageSize;
     filterButtons.forEach((item) => {
       const selected = item === button;
       item.classList.toggle("is-active", selected);
       item.setAttribute("aria-pressed", String(selected));
     });
-    portfolioCards.forEach((card) => {
-      card.hidden = category !== "all" && card.dataset.category !== category;
-    });
+    updatePortfolio();
   });
 });
+portfolioMore.addEventListener("click", () => {
+  visibleCount += pageSize;
+  updatePortfolio();
+});
+updatePortfolio();
 
 // A native dialog provides Escape and keyboard focus handling. One close
 // handler owns the body lock cleanup for button, backdrop, and Escape alike.

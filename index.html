@@ -13,8 +13,8 @@ layout: null
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261213b">
-  <script src="./script.js?v=20261213a" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261217a">
+  <script src="./script.js?v=20261217a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -202,9 +202,15 @@ layout: null
           {% include portfolio-group.html folder="casamentos-eventos" category="eventos" label="CASAMENTOS & EVENTOS" title="Histórias de amor" placeholder="/assets/portfolio-casamentos.svg" large="true" %}
           {% include portfolio-group.html folder="eventos-sociais" category="eventos" label="CASAMENTOS & EVENTOS" title="Momentos para sempre" placeholder="/assets/portfolio-eventos.svg" %}
           {% include portfolio-group.html folder="ensaios/retratos-com-essencia" category="ensaios" label="ENSAIOS" title="Retratos com essência" placeholder="/assets/portfolio-ensaios.svg" %}
+          {% include portfolio-group.html folder="ensaios/infantil" category="ensaios" label="ENSAIOS" title="Infantil & família" placeholder="/assets/portfolio-ensaios.svg" %}
+          {% include portfolio-group.html folder="ensaios/nosso-estudio" category="ensaios" label="ENSAIOS" title="Nosso estúdio" placeholder="/assets/portfolio-ensaios.svg" %}
           {% include portfolio-group.html folder="ensaios/15-anos" category="ensaios" label="ENSAIOS" title="Uma nova fase" placeholder="/assets/portfolio-15-anos.svg" %}
           {% include portfolio-group.html folder="design-publicitario" category="design" label="DESIGN & SOCIAL MEDIA" title="Design com intenção" placeholder="/assets/portfolio-design.svg" %}
           {% include portfolio-group.html folder="social-media" category="design" label="DESIGN & SOCIAL MEDIA" title="Conteúdo que conecta" placeholder="/assets/portfolio-social.svg" %}
+        </div>
+        <div class="portfolio-pagination">
+          <p id="portfolio-count" class="portfolio-count" role="status" aria-live="polite"></p>
+          <button class="button button-outline portfolio-more" type="button" id="portfolio-more" hidden>Ver mais fotos <span aria-hidden="true">↓</span></button>
         </div>
         <p class="portfolio-note">As artes provisórias dão lugar automaticamente às fotos reais quando você publica imagens nas pastas do portfólio.</p>
       </div>

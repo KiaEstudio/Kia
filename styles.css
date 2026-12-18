@@ -184,6 +184,9 @@ img { max-width: 100%; }
 .portfolio-caption > span { font-size: 9px; font-weight: 700; letter-spacing: .17em; }
 .portfolio-caption strong { font: 500 clamp(24px, 2.5vw, 40px)/1 var(--serif); }
 .portfolio-open { position: absolute; z-index: 1; right: 23px; bottom: 30px; font-size: 26px; line-height: 1; }
+.portfolio-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 22px; }
+.portfolio-count { margin: 0; color: #625d57; font-size: 12px; }
+.portfolio-more { min-width: 190px; background: transparent; cursor: pointer; }
 .portfolio-note { margin: 20px 0 0; color: #827b73; font-size: 11px; text-align: right; }
 
 /* Contact and footer */
@@ -363,6 +366,7 @@ img { max-width: 100%; }
   .portfolio-grid { columns: 1; }
   .portfolio-card { aspect-ratio: 1.03; }
   .portfolio-card-large { aspect-ratio: .83; }
+  .portfolio-more { width: 100%; justify-content: space-between; }
   .portfolio-note { text-align: left; }
   .contact-copy h2 { font-size: clamp(59px, 13vw, 72px); }
   .contact-channels a { grid-template-columns: 86px minmax(0,1fr) 14px; gap: 6px; }
