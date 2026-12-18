@@ -12,7 +12,7 @@
 {% endfor %}
 {% if gallery_count > 0 %}
 {% if include.cover %}{% assign cover_path = include.cover %}{% endif %}
-<a class="portfolio-collection" href="#colecao-{{ include.slug | escape }}" data-category="{{ include.category | escape }}" aria-label="Abrir coleção {{ include.title | escape }}, {{ gallery_count }} fotos">
+<a class="portfolio-collection" href="#colecao-{{ include.slug | escape }}" data-category="{{ include.category | escape }}" aria-label="Abrir coleção {{ include.title | escape }}, {{ gallery_count }} {% if gallery_count == 1 %}foto{% else %}fotos{% endif %}">
   <img src="{{ cover_path | relative_url | escape }}" alt="" loading="lazy" decoding="async">
   <span class="collection-topline"><span>{{ include.label | escape }}</span><span>{{ gallery_count }} {% if gallery_count == 1 %}foto{% else %}fotos{% endif %}</span></span>
   <span class="collection-bottomline"><strong>{{ include.title | escape }}</strong><span aria-hidden="true">↗</span></span>
