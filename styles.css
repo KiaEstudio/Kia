@@ -173,6 +173,29 @@ img { max-width: 100%; }
 .filter-button { padding: 11px 17px; border: 1px solid #d9d1c8; border-radius: 0; background: transparent; color: #625d57; font-size: 12px; font-weight: 600; transition: color .2s, background-color .2s, border-color .2s; }
 .filter-button:hover { border-color: var(--ink); }
 .filter-button.is-active { border-color: var(--ink); background: var(--ink); color: white; }
+.collection-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.portfolio-collection { position: relative; display: block; min-width: 0; overflow: hidden; aspect-ratio: 1.08; background: var(--olive); color: white; }
+.portfolio-collection:first-child { grid-column: span 2; aspect-ratio: 1.75; }
+.portfolio-collection::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 20, 16, .35), transparent 28%, rgba(18, 20, 17, .77)); pointer-events: none; }
+.portfolio-collection img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.portfolio-collection:hover img, .portfolio-collection:focus-visible img { transform: scale(1.045); }
+.collection-topline, .collection-bottomline { position: absolute; z-index: 1; left: 24px; right: 24px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.collection-topline { top: 23px; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.collection-topline span:last-child { white-space: nowrap; letter-spacing: .02em; }
+.collection-bottomline { bottom: 24px; align-items: end; }
+.collection-bottomline strong { max-width: 90%; font: 500 clamp(29px, 3.5vw, 53px)/.93 var(--serif); letter-spacing: -.03em; }
+.collection-bottomline > span { font-size: 30px; line-height: 1; }
+.collection-empty { margin: 0; padding: 35px; border: 1px solid var(--line); color: #625d57; font-size: 14px; }
+.collection-panel { border-top: 1px solid var(--line); padding-top: 24px; }
+.collection-back { display: inline-flex; align-items: center; gap: 10px; padding: 10px 0; color: var(--olive); font-size: 12px; font-weight: 700; }
+.collection-back span { font-size: 21px; font-weight: 400; }
+.collection-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.collection-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin: 30px 0 38px; }
+.collection-heading .eyebrow { margin-bottom: 12px; }
+.collection-heading-count { color: #80796f; }
+.collection-heading h3 { margin: 0; font: 500 clamp(56px, 7vw, 94px)/.9 var(--serif); letter-spacing: -.05em; }
+.collection-heading h3:focus { outline: none; }
+.collection-heading > p { max-width: 260px; margin: 0 0 4px; color: #777067; font-size: 13px; line-height: 1.65; }
 .portfolio-grid { columns: 3; column-gap: 15px; }
 .portfolio-card { position: relative; display: block; overflow: hidden; width: 100%; aspect-ratio: 1.04; margin: 0 0 15px; padding: 0; border: 0; break-inside: avoid; text-align: left; background: var(--olive); color: white; }
 .portfolio-placeholder { cursor: default; }
@@ -328,6 +351,10 @@ img { max-width: 100%; }
   .package-grid { grid-template-columns: 1fr; }
   .package-card { min-height: 430px; }
   .package-card h3 { margin-top: 35px; }
+  .collection-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-collection:first-child { aspect-ratio: 1.65; }
+  .collection-heading { align-items: start; flex-direction: column; gap: 18px; }
+  .collection-heading > p { max-width: 460px; }
   .portfolio-grid { columns: 2; }
   .contact-grid { grid-template-columns: 1fr; gap: 55px; }
   .contact-copy h2 { font-size: clamp(60px, 10vw, 81px); }
@@ -363,6 +390,14 @@ img { max-width: 100%; }
   .panel-intro h3 { font-size: 55px; }
   .portfolio-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
   .filter-button { flex: 0 0 auto; }
+  .collection-list { grid-template-columns: 1fr; gap: 12px; }
+  .portfolio-collection, .portfolio-collection:first-child { grid-column: auto; aspect-ratio: 1.12; }
+  .collection-topline, .collection-bottomline { left: 20px; right: 20px; }
+  .collection-topline { top: 19px; font-size: 9px; }
+  .collection-bottomline { bottom: 20px; }
+  .collection-bottomline strong { font-size: clamp(36px, 11vw, 55px); }
+  .collection-heading { margin: 26px 0 28px; }
+  .collection-heading h3 { font-size: clamp(54px, 13vw, 73px); }
   .portfolio-grid { columns: 1; }
   .portfolio-card { aspect-ratio: 1.03; }
   .portfolio-card-large { aspect-ratio: .83; }

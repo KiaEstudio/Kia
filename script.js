@@ -78,44 +78,65 @@ document.querySelectorAll("[data-wa-package]").forEach((link) => {
   link.rel = "noopener noreferrer";
 });
 
-// Filters use the native hidden attribute, which also removes invisible cards
-// from keyboard navigation and from the masonry layout.
+// The overview shows one cover per populated folder. The URL hash identifies
+// an open collection, so direct links and the browser Back button both work.
 const filterButtons = [...document.querySelectorAll(".filter-button")];
-const portfolioCards = [...document.querySelectorAll(".portfolio-card")];
-const portfolioMore = document.getElementById("portfolio-more");
-const portfolioCount = document.getElementById("portfolio-count");
+const collectionLinks = [...document.querySelectorAll(".portfolio-collection")];
+const collectionPanels = [...document.querySelectorAll(".collection-panel")];
+const portfolioOverview = document.getElementById("portfolio-overview");
+const portfolioSection = document.getElementById("portfolio");
+const collectionEmpty = document.getElementById("collection-empty");
+const portfolioCards = [...document.querySelectorAll(".collection-grid .portfolio-card")];
 const pageSize = 12;
-let visibleCount = pageSize;
-let currentCategory = "all";
 
-function updatePortfolio() {
-  const matches = portfolioCards.filter((card) => currentCategory === "all" || card.dataset.category === currentCategory);
-  matches.forEach((card, index) => { card.hidden = index >= visibleCount; });
-  portfolioCards.forEach((card) => {
-    if (!matches.includes(card)) card.hidden = true;
+function filterCollections(category) {
+  let matches = 0;
+  collectionLinks.forEach((link) => {
+    link.hidden = category !== "all" && link.dataset.category !== category;
+    if (!link.hidden) matches += 1;
   });
-  const shown = Math.min(matches.length, visibleCount);
-  portfolioCount.textContent = `Mostrando ${shown} de ${matches.length}`;
-  portfolioMore.hidden = shown >= matches.length;
+  collectionEmpty.hidden = matches !== 0;
+  filterButtons.forEach((button) => {
+    const selected = button.dataset.filter === category;
+    button.classList.toggle("is-active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+}
+
+function showPhotos(panel, amount) {
+  const photos = [...panel.querySelectorAll(".portfolio-card")];
+  photos.forEach((photo, index) => { photo.hidden = index >= amount; });
+  const shown = Math.min(amount, photos.length);
+  panel.querySelector(".portfolio-count").textContent = `Mostrando ${shown} de ${photos.length} fotos`;
+  panel.querySelector(".portfolio-more").hidden = shown >= photos.length;
+  panel.dataset.visible = String(shown);
+}
+
+function routePortfolio(scroll = false) {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  const activePanel = collectionPanels.find((panel) => panel.id === id);
+  portfolioOverview.hidden = Boolean(activePanel);
+  collectionPanels.forEach((panel) => { panel.hidden = panel !== activePanel; });
+  if (activePanel) {
+    showPhotos(activePanel, pageSize);
+    activePanel.querySelector("h3").focus({ preventScroll: true });
+  }
+  if (scroll && (activePanel || id === "portfolio")) {
+    requestAnimationFrame(() => portfolioSection.scrollIntoView({ block: "start" }));
+  }
 }
 
 filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    currentCategory = button.dataset.filter;
-    visibleCount = pageSize;
-    filterButtons.forEach((item) => {
-      const selected = item === button;
-      item.classList.toggle("is-active", selected);
-      item.setAttribute("aria-pressed", String(selected));
-    });
-    updatePortfolio();
+  button.addEventListener("click", () => filterCollections(button.dataset.filter));
+});
+collectionPanels.forEach((panel) => {
+  panel.querySelector(".portfolio-more").addEventListener("click", () => {
+    showPhotos(panel, Number(panel.dataset.visible) + pageSize);
   });
 });
-portfolioMore.addEventListener("click", () => {
-  visibleCount += pageSize;
-  updatePortfolio();
-});
-updatePortfolio();
+window.addEventListener("hashchange", () => routePortfolio(true));
+filterCollections("all");
+routePortfolio(window.location.hash.startsWith("#colecao-"));
 
 // A native dialog provides Escape and keyboard focus handling. One close
 // handler owns the body lock cleanup for button, backdrop, and Escape alike.
@@ -124,7 +145,6 @@ const lightboxImage = document.getElementById("lightbox-image");
 let previousFocus = null;
 
 portfolioCards.forEach((card) => {
-  if (card.classList.contains("portfolio-placeholder")) return;
   card.addEventListener("click", () => {
     const sourceImage = card.querySelector("img");
     if (typeof lightbox.showModal !== "function") {
