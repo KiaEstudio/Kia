@@ -1,7 +1,8 @@
 {% assign gallery_path = '/assets/portfolio/' | append: include.folder | append: '/' %}
 {% assign gallery_count = 0 %}
 {% assign cover_path = nil %}
-{% for gallery_file in site.static_files %}
+{% assign gallery_files = site.static_files | sort: 'path' %}
+{% for gallery_file in gallery_files %}
   {% if gallery_file.path contains gallery_path %}
     {% assign gallery_extension = gallery_file.extname | downcase %}
     {% if gallery_extension == '.jpg' or gallery_extension == '.jpeg' or gallery_extension == '.png' or gallery_extension == '.webp' or gallery_extension == '.avif' %}
@@ -10,11 +11,12 @@
     {% endif %}
   {% endif %}
 {% endfor %}
-{% if gallery_count > 0 %}
+{% if gallery_count > 0 or include.show_empty == 'true' %}
 {% if include.cover %}{% assign cover_path = include.cover %}{% endif %}
-<a class="portfolio-collection" href="#colecao-{{ include.slug | escape }}" data-category="{{ include.category | escape }}" aria-label="Abrir coleção {{ include.title | escape }}, {{ gallery_count }} {% if gallery_count == 1 %}foto{% else %}fotos{% endif %}">
+{% if gallery_count == 0 %}{% assign cover_path = include.placeholder %}{% endif %}
+<a class="portfolio-collection{% if include.long_title == 'true' %} portfolio-collection-long{% endif %}" href="#colecao-{{ include.slug | escape }}" data-category="{{ include.category | escape }}" aria-label="Abrir coleção {{ include.title | escape }}{% if gallery_count == 0 %}, projetos em breve{% else %}, {{ gallery_count }} {% if gallery_count == 1 %}foto{% else %}fotos{% endif %}{% endif %}">
   <img src="{{ cover_path | relative_url | escape }}" alt="" loading="lazy" decoding="async">
-  <span class="collection-topline"><span>{{ include.label | escape }}</span><span>{{ gallery_count }} {% if gallery_count == 1 %}foto{% else %}fotos{% endif %}</span></span>
+  <span class="collection-topline"><span>{{ include.label | escape }}</span><span>{% if gallery_count == 0 %}Em breve{% else %}{{ gallery_count }} {% if gallery_count == 1 %}foto{% else %}fotos{% endif %}{% endif %}</span></span>
   <span class="collection-bottomline"><strong>{{ include.title | escape }}</strong><span aria-hidden="true">↗</span></span>
 </a>
 {% endif %}

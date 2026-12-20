@@ -68,12 +68,12 @@ tabs.forEach((tab, index) => {
 // Individual service and package links work even if JavaScript is unavailable;
 // JavaScript adds the selected subject to their WhatsApp message.
 document.querySelectorAll("[data-wa-service]").forEach((link) => {
-  link.href = whatsappUrl(`Olá, vim pelo site do Kia Estúdio e gostaria de um orçamento para: ${link.dataset.waService}.`);
+  link.href = whatsappUrl(`Olá, vim pelo site do Kia Estúdioo e gostaria de um orçamento para: ${link.dataset.waService}.`);
   link.target = "_blank";
   link.rel = "noopener noreferrer";
 });
 document.querySelectorAll("[data-wa-package]").forEach((link) => {
-  link.href = whatsappUrl(`Olá, vim pelo site do Kia Estúdio e gostaria de consultar a disponibilidade do pacote ${link.dataset.waPackage} para Pré-Wedding, Noivado ou Casamento.`);
+  link.href = whatsappUrl(`Olá, vim pelo site do Kia Estúdioo e gostaria de consultar a disponibilidade do pacote ${link.dataset.waPackage} para Pré-Wedding, Noivado ou Casamento.`);
   link.target = "_blank";
   link.rel = "noopener noreferrer";
 });
@@ -86,7 +86,7 @@ const collectionPanels = [...document.querySelectorAll(".collection-panel")];
 const portfolioOverview = document.getElementById("portfolio-overview");
 const portfolioSection = document.getElementById("portfolio");
 const collectionEmpty = document.getElementById("collection-empty");
-const portfolioCards = [...document.querySelectorAll(".collection-grid .portfolio-card")];
+const portfolioCards = [...document.querySelectorAll(".collection-grid .portfolio-card:not(.portfolio-placeholder)")];
 const pageSize = 12;
 
 function filterCollections(category) {
@@ -104,10 +104,10 @@ function filterCollections(category) {
 }
 
 function showPhotos(panel, amount) {
-  const photos = [...panel.querySelectorAll(".portfolio-card")];
+  const photos = [...panel.querySelectorAll(".portfolio-card:not(.portfolio-placeholder)")];
   photos.forEach((photo, index) => { photo.hidden = index >= amount; });
   const shown = Math.min(amount, photos.length);
-  panel.querySelector(".portfolio-count").textContent = `Mostrando ${shown} de ${photos.length} fotos`;
+  panel.querySelector(".portfolio-count").textContent = photos.length ? `Mostrando ${shown} de ${photos.length} fotos` : "Projetos em breve.";
   panel.querySelector(".portfolio-more").hidden = shown >= photos.length;
   panel.dataset.visible = String(shown);
 }
@@ -118,7 +118,7 @@ function routePortfolio(scroll = false) {
   portfolioOverview.hidden = Boolean(activePanel);
   collectionPanels.forEach((panel) => { panel.hidden = panel !== activePanel; });
   if (activePanel) {
-    showPhotos(activePanel, pageSize);
+    if (activePanel.querySelector(".portfolio-more")) showPhotos(activePanel, pageSize);
     activePanel.querySelector("h3").focus({ preventScroll: true });
   }
   if (scroll && (activePanel || id === "portfolio")) {
@@ -130,7 +130,8 @@ filterButtons.forEach((button) => {
   button.addEventListener("click", () => filterCollections(button.dataset.filter));
 });
 collectionPanels.forEach((panel) => {
-  panel.querySelector(".portfolio-more").addEventListener("click", () => {
+  const moreButton = panel.querySelector(".portfolio-more");
+  if (moreButton) moreButton.addEventListener("click", () => {
     showPhotos(panel, Number(panel.dataset.visible) + pageSize);
   });
 });
@@ -180,7 +181,7 @@ document.getElementById("contact-form").addEventListener("submit", (event) => {
   if (!form.reportValidity()) return;
   const data = new FormData(form);
   const message = [
-    "Olá, vim pelo site do Kia Estúdio e gostaria de um orçamento!",
+    "Olá, vim pelo site do Kia Estúdioo e gostaria de um orçamento!",
     `Nome: ${String(data.get("nome")).trim()}`,
     `Serviço de interesse: ${String(data.get("servico")).trim()}`,
     `Mensagem: ${String(data.get("mensagem")).trim()}`

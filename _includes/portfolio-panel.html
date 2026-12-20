@@ -1,6 +1,7 @@
 {% assign gallery_path = '/assets/portfolio/' | append: include.folder | append: '/' %}
 {% assign gallery_count = 0 %}
-{% for gallery_file in site.static_files %}
+{% assign gallery_files = site.static_files | sort: 'path' %}
+{% for gallery_file in gallery_files %}
   {% if gallery_file.path contains gallery_path %}
     {% assign gallery_extension = gallery_file.extname | downcase %}
     {% if gallery_extension == '.jpg' or gallery_extension == '.jpeg' or gallery_extension == '.png' or gallery_extension == '.webp' or gallery_extension == '.avif' %}
@@ -8,15 +9,16 @@
     {% endif %}
   {% endif %}
 {% endfor %}
-{% if gallery_count > 0 %}
+{% if gallery_count > 0 or include.show_empty == 'true' %}
+{% assign card_title = include.card_title | default: include.title %}
 <section class="collection-panel" id="colecao-{{ include.slug | escape }}" aria-labelledby="titulo-{{ include.slug | escape }}" hidden>
   <a class="collection-back" href="#portfolio"><span aria-hidden="true">←</span> Todas as coleções</a>
   <div class="collection-heading">
-    <div><p class="eyebrow">{{ include.label | escape }} <span class="collection-heading-count">/ {{ gallery_count }} {% if gallery_count == 1 %}FOTO{% else %}FOTOS{% endif %}</span></p><h3 id="titulo-{{ include.slug | escape }}" tabindex="-1">{{ include.title | escape }}</h3></div>
+    <div><p class="eyebrow">{{ include.label | escape }} <span class="collection-heading-count">{% if gallery_count == 0 %}/ EM BREVE{% else %}/ {{ gallery_count }} {% if gallery_count == 1 %}FOTO{% else %}FOTOS{% endif %}{% endif %}</span></p><h3 id="titulo-{{ include.slug | escape }}" tabindex="-1">{{ include.title | escape }}</h3></div>
     <p>{{ include.description | escape }}</p>
   </div>
   <div class="portfolio-grid collection-grid">
-    {% include portfolio-group.html folder=include.folder category=include.category label=include.label title=include.title %}
+    {% include portfolio-group.html folder=include.folder category=include.category label=include.label title=card_title placeholder=include.placeholder %}
   </div>
   <div class="portfolio-pagination">
     <p class="portfolio-count" role="status" aria-live="polite"></p>

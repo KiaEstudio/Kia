@@ -1,6 +1,7 @@
 {% assign gallery_path = '/assets/portfolio/' | append: include.folder | append: '/' %}
 {% assign gallery_count = 0 %}
-{% for gallery_file in site.static_files %}
+{% assign gallery_files = site.static_files | sort: 'path' %}
+{% for gallery_file in gallery_files %}
   {% if gallery_file.path contains gallery_path %}
     {% assign gallery_extension = gallery_file.extname | downcase %}
     {% if gallery_extension == '.jpg' or gallery_extension == '.jpeg' or gallery_extension == '.png' or gallery_extension == '.webp' or gallery_extension == '.avif' %}
