@@ -30,7 +30,7 @@ Envie uma ou várias fotos diretamente para a pasta do projeto no GitHub. Após 
 | Nicoly | `assets/portfolio/ensaios/externo/nicoly/` |
 | Verner | `assets/portfolio/ensaios/externo/verner/` |
 | Ensaios infantis e família | `assets/portfolio/ensaios/infantil/` |
-| Nosso estúdio | `assets/portfolio/ensaios/nosso-estudio/` |
+| Estúdio | `assets/portfolio/ensaios/nosso-estudio/` |
 | Ensaios de 15 anos | `assets/portfolio/ensaios/15-anos/` |
 | Design publicitário | `assets/portfolio/design-publicitario/` |
 | Social media | `assets/portfolio/social-media/` |
