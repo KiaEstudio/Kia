@@ -180,10 +180,10 @@ img { max-width: 100%; }
 .collection-media { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: #222522; }
 .collection-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), transparent 22%, transparent 46%, rgba(0,0,0,.76)); pointer-events: none; }
 .collection-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.portfolio-collection:not(.audiovisual-collection):not([data-category="design"]) .collection-media img { object-fit: cover; }
+.portfolio-collection:not(.audiovisual-collection) .collection-media img { object-fit: cover; }
 .collection-count { position: absolute; z-index: 1; top: 23px; right: 24px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .collection-copy { position: absolute; z-index: 1; bottom: 25px; left: 24px; right: 24px; display: grid; gap: 7px; }
-.collection-subtitle { font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+.collection-subtitle { font-size: 10px; font-weight: 700; letter-spacing: .17em; }
 .collection-title { font: 500 clamp(29px, 3.2vw, 46px)/.96 var(--serif); letter-spacing: -.025em; overflow-wrap: anywhere; }
 .portfolio-collection-long .collection-title { font-size: clamp(23px, 2.4vw, 34px); line-height: 1.02; }
 .portfolio-collection:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
@@ -195,7 +195,7 @@ img { max-width: 100%; }
 .collection-back span { font-size: 21px; font-weight: 400; }
 .collection-back:hover { text-decoration: underline; text-underline-offset: 4px; }
 .collection-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin: 30px 0 38px; }
-.collection-heading .eyebrow { margin-bottom: 12px; }
+.collection-heading .eyebrow { margin-bottom: 12px; text-transform: none; }
 .collection-heading-count { color: #80796f; }
 .collection-heading h3 { margin: 0; font: 500 clamp(56px, 7vw, 94px)/.9 var(--serif); letter-spacing: -.05em; }
 .collection-heading h3:focus { outline: none; }
@@ -206,6 +206,7 @@ img { max-width: 100%; }
 .portfolio-card-large { aspect-ratio: .79; }
 .portfolio-card::after { content: ""; position: absolute; inset: 34% 0 0; background: linear-gradient(transparent, rgba(22, 20, 17, .75)); pointer-events: none; }
 .portfolio-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+#colecao-design-publicitario .portfolio-card img { object-fit: contain; background: #222522; }
 .portfolio-card:hover img { transform: scale(1.04); }
 .portfolio-caption { position: absolute; z-index: 1; bottom: 24px; left: 24px; right: 53px; display: grid; gap: 4px; }
 .portfolio-caption > span { font-size: 9px; font-weight: 700; letter-spacing: .17em; }
@@ -213,6 +214,7 @@ img { max-width: 100%; }
 .portfolio-open { position: absolute; z-index: 1; right: 23px; bottom: 30px; font-size: 26px; line-height: 1; }
 .portfolio-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 22px; }
 .portfolio-count { margin: 0; color: #625d57; font-size: 12px; }
+.portfolio-credit { margin: 18px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .portfolio-more { min-width: 190px; background: transparent; cursor: pointer; }
 .portfolio-note { margin: 20px 0 0; color: #827b73; font-size: 11px; text-align: right; }
 .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }

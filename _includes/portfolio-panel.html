@@ -24,5 +24,6 @@
     <p class="portfolio-count" role="status" aria-live="polite"></p>
     <button class="button button-outline portfolio-more" type="button" hidden>Ver mais fotos <span aria-hidden="true">↓</span></button>
   </div>
+  {% if include.credit %}<p class="portfolio-credit">{{ include.credit | escape }}</p>{% endif %}
 </section>
 {% endif %}
