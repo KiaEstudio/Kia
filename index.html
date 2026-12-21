@@ -13,8 +13,8 @@ layout: null
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261220b">
-  <script src="./script.js?v=20261220b" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261220c">
+  <script src="./script.js?v=20261220c" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -192,51 +192,56 @@ layout: null
         <div id="portfolio-overview">
           <div class="portfolio-filters" role="group" aria-label="Filtrar coleções">
             <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
-            <button class="filter-button" type="button" data-filter="marcas" aria-pressed="false">Marcas &amp; Comercial</button>
-            <button class="filter-button" type="button" data-filter="eventos" aria-pressed="false">Casamentos &amp; Eventos</button>
-            <button class="filter-button" type="button" data-filter="ensaios" aria-pressed="false">Ensaios</button>
+            <button class="filter-button" type="button" data-filter="casais" aria-pressed="false">CASAIS</button>
+            <button class="filter-button" type="button" data-filter="eventos" aria-pressed="false">EVENTOS/ ANIV</button>
+            <button class="filter-button" type="button" data-filter="infantil" aria-pressed="false">INFANTIL</button>
+            <button class="filter-button" type="button" data-filter="estudio" aria-pressed="false">ESTÚDIO</button>
+            <button class="filter-button" type="button" data-filter="externo" aria-pressed="false">EXTERNO</button>
+            <button class="filter-button" type="button" data-filter="marcas" aria-pressed="false">MARCAS</button>
+            <button class="filter-button" type="button" data-filter="reconhecimentos" aria-pressed="false">Reconhecimentos</button>
             <button class="filter-button" type="button" data-filter="audiovisual" aria-pressed="false">Audiovisual</button>
-            <button class="filter-button" type="button" data-filter="design" aria-pressed="false">Design &amp; Social Media</button>
+            <button class="filter-button" type="button" data-filter="design" aria-pressed="false">Design</button>
           </div>
           <!-- Uma capa por pasta; o GitHub Pages atualiza as coleções ao publicar novas imagens. -->
           <div class="collection-list">
-            {% include portfolio-collection.html folder="casamentos-eventos" slug="historias-de-amor" category="eventos" label="CASAMENTOS & EVENTOS" title="Histórias de amor" %}
-            {% include portfolio-collection.html folder="eventos/corporativo" slug="eventos-corporativos" category="eventos" label="EVENTOS & COMUNICAÇÃO" title="Eventos corporativos" %}
-            {% include portfolio-collection.html folder="ensaios/infantil" slug="infantil-familia" category="eventos ensaios" label="INFANTIL & FAMÍLIA" title="Aniversário infantil e família" cover="/assets/portfolio/ensaios/infantil/004.webp" %}
-            {% include portfolio-collection.html folder="ensaios/retratos-com-essencia" slug="retratos-com-essencia" category="ensaios" label="ENSAIOS" title="Estúdio" %}
-            {% include portfolio-collection.html folder="ensaios/externo/elisa-karina" slug="elisa-karina" category="ensaios" label="ENSAIO EXTERNO" title="Elisa & Karina" cover="/assets/portfolio/ensaios/externo/elisa-karina/004.webp" %}
-            {% include portfolio-collection.html folder="ensaios/externo/nicoly" slug="nicoly" category="ensaios" label="ENSAIO EXTERNO" title="Nicoly" %}
-            {% include portfolio-collection.html folder="ensaios/externo/eliane-e-gil" slug="eliane-e-gil" category="ensaios" label="ENSAIO EXTERNO" title="Eliane & Gil" cover="/assets/portfolio/ensaios/externo/eliane-e-gil/010.webp" %}
-            {% include portfolio-collection.html folder="marcas/psicologia-solaris" slug="psicologia-solaris" category="eventos" label="EVENTO DE PSICOLOGIA" title="Psicologia Solaris / Meu filho tem TDAH, e agora?" long_title="true" %}
-            {% include portfolio-collection.html folder="marcas/track-field" slug="track-field" category="marcas" label="MARCA & COMERCIAL" title="Track & Field" cover="/assets/portfolio/marcas/track-field/011.webp" %}
-            {% include portfolio-collection.html folder="marcas/panda-pool" slug="panda-pool" category="marcas" label="MARCA & COMERCIAL" title="Panda pool" cover="/assets/portfolio/marcas/panda-pool/003.webp" %}
-            {% include portfolio-collection.html folder="ensaios/externo/verner" slug="verner" category="ensaios" label="ENSAIO EXTERNO" title="Verner / Serur Advogados" long_title="true" cover="/assets/portfolio/ensaios/externo/verner/002.webp" %}
+            {% include portfolio-collection.html folder="casamentos-eventos" slug="historias-de-amor" category="casais" label="CASAIS" title="CASAIS" %}
+            {% include portfolio-collection.html folder="eventos/corporativo" slug="eventos-corporativos" category="eventos" label="EVENTOS/ ANIV" title="EVENTOS/ ANIV" %}
+            {% include portfolio-collection.html folder="ensaios/infantil" slug="infantil-familia" category="infantil" label="INFANTIL" title="INFANTIL" cover="/assets/portfolio/ensaios/infantil/004.webp" %}
+            {% include portfolio-collection.html folder="ensaios/retratos-com-essencia" slug="retratos-com-essencia" category="estudio" label="ESTÚDIO" title="ESTÚDIO" %}
+            {% include portfolio-collection.html folder="ensaios/externo/elisa-karina" slug="elisa-karina" category="externo" label="EXTERNO" title="ELISA & KARINA" cover="/assets/portfolio/ensaios/externo/elisa-karina/004.webp" %}
+            {% include portfolio-collection.html folder="ensaios/externo/nicoly" slug="nicoly" category="externo" label="EXTERNO" title="NICOLY" %}
+            {% include portfolio-collection.html folder="ensaios/externo/eliane-e-gil" slug="eliane-e-gil" category="externo" label="EXTERNO" title="ELIANE E GIL" cover="/assets/portfolio/ensaios/externo/eliane-e-gil/010.webp" %}
+            {% include portfolio-collection.html folder="ensaios/externo/verner" slug="verner" category="externo" label="EXTERNO" title="VERNER / serur advogados" long_title="true" cover="/assets/portfolio/ensaios/externo/verner/002.webp" %}
+            {% include portfolio-collection.html folder="marcas/psicologia-solaris" slug="psicologia-solaris" category="eventos" label="EVENTOS/ ANIV" title="SOLARIS" %}
+            {% include portfolio-collection.html folder="marcas/track-field" slug="track-field" category="marcas" label="MARCAS" title="TRACK E FIELD" cover="/assets/portfolio/marcas/track-field/011.webp" %}
+            {% include portfolio-collection.html folder="marcas/panda-pool" slug="panda-pool" category="marcas" label="MARCAS" title="PANDA POOL" cover="/assets/portfolio/marcas/panda-pool/003.webp" %}
+            {% include portfolio-collection.html folder="reconhecimentos" slug="reconhecimentos" category="reconhecimentos" label="Reconhecimentos" title="Reconhecimentos" cover="/assets/portfolio/reconhecimentos/002.webp" %}
             <a class="portfolio-collection audiovisual-collection" href="#colecao-audiovisual" data-category="audiovisual" aria-label="Abrir coleção Audiovisual, dois vídeos">
-              <img src="{{ '/assets/video/andressa-daniel-preview.webp' | relative_url }}" alt="" loading="lazy" decoding="async">
-              <span class="video-cover-mark" aria-hidden="true"></span>
-              <span class="collection-topline"><span>VÍDEOS</span><span>2 vídeos</span></span>
+              <span class="collection-media">
+                <img src="{{ '/assets/video/andressa-daniel-preview.webp' | relative_url }}" alt="" loading="lazy" decoding="async">
+                <span class="video-cover-mark" aria-hidden="true"></span>
+                <span class="collection-topline"><span>VÍDEOS</span><span>2 vídeos</span></span>
+              </span>
               <span class="collection-bottomline"><strong>Audiovisual</strong><span aria-hidden="true">↗︎</span></span>
             </a>
             {% include portfolio-collection.html folder="design-publicitario" slug="design-publicitario" category="design" label="DESIGN" title="Design" show_empty="true" placeholder="/assets/portfolio-design.svg" %}
-            {% include portfolio-collection.html folder="marcas/talentos" slug="talentos" category="marcas" label="MARCA & COMERCIAL" title="Talentosss" %}
-            {% include portfolio-collection.html folder="ensaios/15-anos" slug="15-anos" category="ensaios" label="ENSAIOS" title="Uma nova fase" %}
-            {% include portfolio-collection.html folder="social-media" slug="social-media" category="design" label="DESIGN & SOCIAL MEDIA" title="Conteúdo que conecta" %}
           </div>
           <p id="collection-empty" class="collection-empty" role="status" hidden>Em breve, novos projetos nesta categoria.</p>
           <p class="portfolio-note">Selecione uma coleção para explorar as fotos. Novas imagens publicadas nas pastas aparecem automaticamente aqui.</p>
         </div>
         <div id="portfolio-collections">
-          {% include portfolio-panel.html folder="casamentos-eventos" slug="historias-de-amor" category="eventos" label="CASAMENTOS & EVENTOS" title="Histórias de amor" description="Encontros, detalhes e celebrações de histórias únicas." %}
-          {% include portfolio-panel.html folder="eventos/corporativo" slug="eventos-corporativos" category="eventos" label="EVENTOS & COMUNICAÇÃO" title="Eventos corporativos" description="Encontros profissionais e cobertura para produtoras e agências." %}
-          {% include portfolio-panel.html folder="ensaios/infantil" slug="infantil-familia" category="eventos ensaios" label="INFANTIL & FAMÍLIA" title="Aniversário infantil e família" description="Aniversários infantis e memórias em família, reunidos em uma só coleção." %}
-          {% include portfolio-panel.html folder="ensaios/retratos-com-essencia" slug="retratos-com-essencia" category="ensaios" label="ENSAIOS" title="Estúdio" description="Retratos que revelam a beleza de ser quem se é." %}
-          {% include portfolio-panel.html folder="ensaios/externo/elisa-karina" slug="elisa-karina" category="ensaios" label="ENSAIO EXTERNO" title="Elisa & Karina" description="Encontro, afeto e liberdade ao ar livre." %}
-          {% include portfolio-panel.html folder="ensaios/externo/nicoly" slug="nicoly" category="ensaios" label="ENSAIO EXTERNO" title="Nicoly" description="Retratos com naturalidade e presença." %}
-          {% include portfolio-panel.html folder="ensaios/externo/eliane-e-gil" slug="eliane-e-gil" category="ensaios" label="ENSAIO EXTERNO" title="Eliane & Gil" description="Uma história registrada à beira-mar." %}
-          {% include portfolio-panel.html folder="marcas/psicologia-solaris" slug="psicologia-solaris" category="eventos" label="EVENTO DE PSICOLOGIA" title="Psicologia Solaris / Meu filho tem TDAH, e agora?" card_title="Psicologia Solaris" description="Registros do encontro sobre psicologia, aprendizado e conexão." %}
-          {% include portfolio-panel.html folder="marcas/track-field" slug="track-field" category="marcas" label="MARCA & COMERCIAL" title="Track & Field" description="Imagens de marca com movimento e personalidade." %}
-          {% include portfolio-panel.html folder="marcas/panda-pool" slug="panda-pool" category="marcas" label="MARCA & COMERCIAL" title="Panda pool" description="Fotografia comercial para apresentar cada detalhe." %}
-          {% include portfolio-panel.html folder="ensaios/externo/verner" slug="verner" category="ensaios" label="ENSAIO EXTERNO" title="Verner / Serur Advogados" description="Retratos e bastidores de uma sessão criativa." %}
+          {% include portfolio-panel.html folder="casamentos-eventos" slug="historias-de-amor" category="casais" label="CASAIS" title="CASAIS" description="Encontros, detalhes e celebrações de histórias únicas." %}
+          {% include portfolio-panel.html folder="eventos/corporativo" slug="eventos-corporativos" category="eventos" label="EVENTOS/ ANIV" title="EVENTOS/ ANIV" description="Imagens da pasta de eventos e aniversários do Drive." %}
+          {% include portfolio-panel.html folder="ensaios/infantil" slug="infantil-familia" category="infantil" label="INFANTIL" title="INFANTIL" description="Aniversários infantis e memórias em família." %}
+          {% include portfolio-panel.html folder="ensaios/retratos-com-essencia" slug="retratos-com-essencia" category="estudio" label="ESTÚDIO" title="ESTÚDIO" description="Retratos feitos em estúdio." %}
+          {% include portfolio-panel.html folder="ensaios/externo/elisa-karina" slug="elisa-karina" category="externo" label="EXTERNO" title="ELISA & KARINA" description="Encontro, afeto e liberdade ao ar livre." %}
+          {% include portfolio-panel.html folder="ensaios/externo/nicoly" slug="nicoly" category="externo" label="EXTERNO" title="NICOLY" description="Retratos com naturalidade e presença." %}
+          {% include portfolio-panel.html folder="ensaios/externo/eliane-e-gil" slug="eliane-e-gil" category="externo" label="EXTERNO" title="ELIANE E GIL" description="Uma história registrada à beira-mar." %}
+          {% include portfolio-panel.html folder="ensaios/externo/verner" slug="verner" category="externo" label="EXTERNO" title="VERNER / serur advogados" description="Retratos e bastidores de uma sessão criativa." %}
+          {% include portfolio-panel.html folder="marcas/psicologia-solaris" slug="psicologia-solaris" category="eventos" label="EVENTOS/ ANIV" title="SOLARIS" description="Registros do encontro sobre psicologia, aprendizado e conexão." %}
+          {% include portfolio-panel.html folder="marcas/track-field" slug="track-field" category="marcas" label="MARCAS" title="TRACK E FIELD" description="Imagens de marca com movimento e personalidade." %}
+          {% include portfolio-panel.html folder="marcas/panda-pool" slug="panda-pool" category="marcas" label="MARCAS" title="PANDA POOL" description="Fotografia comercial para apresentar cada detalhe." %}
+          {% include portfolio-panel.html folder="reconhecimentos" slug="reconhecimentos" category="reconhecimentos" label="Reconhecimentos" title="Reconhecimentos" description="Publicações, participações e mensagens sobre o nosso trabalho." %}
           <section class="collection-panel" id="colecao-audiovisual" aria-labelledby="titulo-audiovisual" hidden>
             <a class="collection-back" href="#portfolio"><span aria-hidden="true">←</span> Todas as coleções</a>
             <div class="collection-heading">
@@ -256,9 +261,6 @@ layout: null
             <p class="video-credits">Créditos: Fotografia Kia Estúdioo / Thalita Greyce + Edgard Áraujo, filmmaker.</p>
           </section>
           {% include portfolio-panel.html folder="design-publicitario" slug="design-publicitario" category="design" label="DESIGN" title="Design" description="Artes e projetos visuais serão publicados aqui." show_empty="true" placeholder="/assets/portfolio-design.svg" %}
-          {% include portfolio-panel.html folder="marcas/talentos" slug="talentos" category="marcas" label="MARCA & COMERCIAL" title="Talentosss" description="Projetos que se conectam com pessoas." %}
-          {% include portfolio-panel.html folder="ensaios/15-anos" slug="15-anos" category="ensaios" label="ENSAIOS" title="Uma nova fase" description="Celebrações dos quinze anos." %}
-          {% include portfolio-panel.html folder="social-media" slug="social-media" category="design" label="DESIGN & SOCIAL MEDIA" title="Conteúdo que conecta" description="Comunicação digital feita para marcas e pessoas." %}
         </div>
       </div>
     </section>

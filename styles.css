@@ -175,21 +175,20 @@ img { max-width: 100%; }
 .filter-button:hover { border-color: var(--ink); }
 .filter-button.is-active { border-color: var(--ink); background: var(--ink); color: white; }
 .collection-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-.portfolio-collection { position: relative; display: block; min-width: 0; overflow: hidden; aspect-ratio: 1.08; background: var(--olive); color: white; }
-.portfolio-collection:first-child { grid-column: span 2; aspect-ratio: 1.75; }
-.portfolio-collection::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 20, 16, .35), transparent 28%, rgba(18, 20, 17, .77)); pointer-events: none; }
-.portfolio-collection img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-.portfolio-collection:hover img, .portfolio-collection:focus-visible img { transform: scale(1.045); }
-.portfolio-collection-long .collection-bottomline strong { font-size: clamp(27px, 2.9vw, 41px); line-height: 1.02; }
+.portfolio-collection { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: #2e3b31; color: white; }
+.portfolio-collection:first-child { grid-column: auto; }
+.collection-media { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: #405044; }
+.collection-media::after { content: ""; position: absolute; inset: 0 0 auto; height: 90px; background: linear-gradient(rgba(15, 20, 16, .55), transparent); pointer-events: none; }
+.collection-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.portfolio-collection-long .collection-bottomline strong { font-size: clamp(23px, 2.4vw, 32px); line-height: 1.02; }
 .audiovisual-collection { background: radial-gradient(circle at 77% 25%, #798471, transparent 42%), #344137; }
 .video-cover-mark { position: absolute; z-index: 1; top: 50%; left: 50%; display: grid; place-items: center; width: 82px; height: 82px; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background: rgba(17, 21, 17, .3); transform: translate(-50%, -50%); }
 .video-cover-mark::before, .video-play::before { content: ""; width: 0; height: 0; margin-left: 5px; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 18px solid white; }
-.collection-topline, .collection-bottomline { position: absolute; z-index: 1; left: 24px; right: 24px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-.collection-topline { top: 23px; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.collection-topline { position: absolute; z-index: 1; top: 23px; left: 24px; right: 24px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
 .collection-topline span:last-child { white-space: nowrap; letter-spacing: .02em; }
-.collection-bottomline { bottom: 24px; align-items: end; }
-.collection-bottomline strong { max-width: 90%; font: 500 clamp(29px, 3.5vw, 53px)/.93 var(--serif); letter-spacing: -.03em; }
-.collection-bottomline > span { font-size: 30px; line-height: 1; }
+.collection-bottomline { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 80px; padding: 17px 24px 19px; background: #2e3b31; }
+.collection-bottomline strong { min-width: 0; font: 500 clamp(26px, 2.7vw, 39px)/.96 var(--serif); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.collection-bottomline > span { flex: none; font: 27px/1 Arial, sans-serif; }
 .collection-empty { margin: 0; padding: 35px; border: 1px solid var(--line); color: #625d57; font-size: 14px; }
 .collection-panel { border-top: 1px solid var(--line); padding-top: 24px; }
 .collection-back { display: inline-flex; align-items: center; gap: 10px; padding: 10px 0; color: var(--olive); font-size: 12px; font-weight: 700; }
@@ -371,7 +370,7 @@ img { max-width: 100%; }
   .package-card { min-height: 430px; }
   .package-card h3 { margin-top: 35px; }
   .collection-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .portfolio-collection:first-child { aspect-ratio: 1.65; }
+  .portfolio-collection:first-child { grid-column: auto; }
   .collection-heading { align-items: start; flex-direction: column; gap: 18px; }
   .collection-heading > p { max-width: 460px; }
   .portfolio-grid { columns: 2; }
@@ -413,16 +412,14 @@ img { max-width: 100%; }
   .portfolio-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
   .filter-button { flex: 0 0 auto; }
   .collection-list { grid-template-columns: 1fr; gap: 12px; }
-  .portfolio-collection, .portfolio-collection:first-child { display: grid; grid-column: auto; grid-template-rows: auto auto; aspect-ratio: auto; }
-  .portfolio-collection img { display: block; width: 100%; height: clamp(230px, 72vw, 330px); object-fit: cover; }
-  .portfolio-collection::after { inset: 0 0 auto; height: 105px; background: linear-gradient(rgba(15, 20, 16, .45), transparent); }
-  .portfolio-collection-long .collection-bottomline strong { font-size: clamp(27px, 8vw, 37px); }
+  .portfolio-collection, .portfolio-collection:first-child { grid-column: auto; }
+  .portfolio-collection-long .collection-bottomline strong { font-size: clamp(24px, 6vw, 31px); }
   .collection-topline { left: 20px; right: 20px; }
   .collection-topline { top: 19px; font-size: 9px; }
-  .collection-bottomline { position: relative; grid-row: 2; left: auto; right: auto; bottom: auto; min-height: 77px; padding: 17px 20px 19px; align-items: center; background: #2e3b31; }
-  .collection-bottomline strong { max-width: none; font-size: clamp(29px, 8vw, 41px); line-height: 1; }
-  .collection-bottomline > span { flex: none; font-family: Arial, sans-serif; font-size: 25px; }
-  .video-cover-mark { top: clamp(115px, 36vw, 165px); width: 70px; height: 70px; }
+  .collection-bottomline { min-height: 76px; padding: 17px 20px 19px; }
+  .collection-bottomline strong { font-size: clamp(29px, 8vw, 38px); line-height: 1; }
+  .collection-bottomline > span { font-size: 25px; }
+  .video-cover-mark { width: 70px; height: 70px; }
   .collection-heading { margin: 26px 0 28px; }
   .collection-heading h3 { font-size: clamp(40px, 10.5vw, 58px); line-height: .98; overflow-wrap: break-word; }
   .portfolio-grid { columns: 1; }
