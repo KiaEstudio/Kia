@@ -92,7 +92,7 @@ const pageSize = 12;
 function filterCollections(category) {
   let matches = 0;
   collectionLinks.forEach((link) => {
-    link.hidden = category !== "all" && link.dataset.category !== category;
+    link.hidden = category !== "all" && !link.dataset.category.split(/\s+/).includes(category);
     if (!link.hidden) matches += 1;
   });
   collectionEmpty.hidden = matches !== 0;
@@ -114,7 +114,15 @@ function showPhotos(panel, amount) {
 
 function routePortfolio(scroll = false) {
   const id = decodeURIComponent(window.location.hash.slice(1));
-  const activePanel = collectionPanels.find((panel) => panel.id === id);
+  const panelId = id === "colecao-aniversarios" ? "colecao-infantil-familia" : id;
+  const activePanel = collectionPanels.find((panel) => panel.id === panelId);
+  if (activePanel?.id !== "colecao-audiovisual") {
+    document.querySelectorAll(".video-frame iframe").forEach((player) => {
+      const frame = player.parentElement;
+      player.remove();
+      frame.querySelector(".video-preview").hidden = false;
+    });
+  }
   portfolioOverview.hidden = Boolean(activePanel);
   collectionPanels.forEach((panel) => { panel.hidden = panel !== activePanel; });
   if (activePanel) {
@@ -138,6 +146,19 @@ collectionPanels.forEach((panel) => {
 window.addEventListener("hashchange", () => routePortfolio(true));
 filterCollections("all");
 routePortfolio(window.location.hash.startsWith("#colecao-"));
+
+document.querySelectorAll(".video-preview").forEach((button) => {
+  button.addEventListener("click", () => {
+    const player = document.createElement("iframe");
+    player.src = button.dataset.videoSrc;
+    player.title = button.dataset.videoTitle;
+    player.loading = "lazy";
+    player.allow = "autoplay; fullscreen";
+    player.allowFullscreen = true;
+    button.hidden = true;
+    button.parentElement.append(player);
+  });
+});
 
 // A native dialog provides Escape and keyboard focus handling. One close
 // handler owns the body lock cleanup for button, backdrop, and Escape alike.
@@ -207,3 +228,4 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
   }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
   document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 }
+

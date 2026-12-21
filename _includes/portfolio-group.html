@@ -9,7 +9,7 @@
       <button class="portfolio-card{% if include.large == 'true' and gallery_count == 1 %} portfolio-card-large{% endif %}" type="button" data-category="{{ include.category | escape }}" data-title="{{ include.title | escape }}" data-caption="{{ include.label | escape }} · Foto {{ gallery_count }}" aria-label="Abrir {{ include.title | escape }} — foto {{ gallery_count }}">
         <img src="{{ gallery_file.path | relative_url | escape }}" alt="{{ include.title | escape }} — foto {{ gallery_count }}" loading="lazy" decoding="async">
         <span class="portfolio-caption"><span>{{ include.label | escape }}</span><strong>{{ include.title | escape }}</strong></span>
-        <span class="portfolio-open" aria-hidden="true">↗</span>
+        <span class="portfolio-open" aria-hidden="true">↗︎</span>
       </button>
     {% endif %}
   {% endif %}
@@ -20,3 +20,4 @@
     <span class="portfolio-caption"><span>{{ include.label | escape }}</span><strong>{{ include.title | escape }}</strong></span>
   </article>
 {% endif %}
+

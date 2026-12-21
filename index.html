@@ -13,8 +13,8 @@ layout: null
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261220a">
-  <script src="./script.js?v=20261220a" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261220b">
+  <script src="./script.js?v=20261220b" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -201,9 +201,8 @@ layout: null
           <!-- Uma capa por pasta; o GitHub Pages atualiza as coleções ao publicar novas imagens. -->
           <div class="collection-list">
             {% include portfolio-collection.html folder="casamentos-eventos" slug="historias-de-amor" category="eventos" label="CASAMENTOS & EVENTOS" title="Histórias de amor" %}
-            {% include portfolio-collection.html folder="eventos/aniversarios" slug="aniversarios" category="eventos" label="EVENTOS" title="Aniversários" %}
             {% include portfolio-collection.html folder="eventos/corporativo" slug="eventos-corporativos" category="eventos" label="EVENTOS & COMUNICAÇÃO" title="Eventos corporativos" %}
-            {% include portfolio-collection.html folder="ensaios/infantil" slug="infantil-familia" category="ensaios" label="ENSAIOS" title="Infantil & família" %}
+            {% include portfolio-collection.html folder="ensaios/infantil" slug="infantil-familia" category="eventos ensaios" label="INFANTIL & FAMÍLIA" title="Aniversário infantil e família" cover="/assets/portfolio/ensaios/infantil/004.webp" %}
             {% include portfolio-collection.html folder="ensaios/retratos-com-essencia" slug="retratos-com-essencia" category="ensaios" label="ENSAIOS" title="Estúdio" %}
             {% include portfolio-collection.html folder="ensaios/externo/elisa-karina" slug="elisa-karina" category="ensaios" label="ENSAIO EXTERNO" title="Elisa & Karina" cover="/assets/portfolio/ensaios/externo/elisa-karina/004.webp" %}
             {% include portfolio-collection.html folder="ensaios/externo/nicoly" slug="nicoly" category="ensaios" label="ENSAIO EXTERNO" title="Nicoly" %}
@@ -213,9 +212,10 @@ layout: null
             {% include portfolio-collection.html folder="marcas/panda-pool" slug="panda-pool" category="marcas" label="MARCA & COMERCIAL" title="Panda pool" cover="/assets/portfolio/marcas/panda-pool/003.webp" %}
             {% include portfolio-collection.html folder="ensaios/externo/verner" slug="verner" category="ensaios" label="ENSAIO EXTERNO" title="Verner / Serur Advogados" long_title="true" cover="/assets/portfolio/ensaios/externo/verner/002.webp" %}
             <a class="portfolio-collection audiovisual-collection" href="#colecao-audiovisual" data-category="audiovisual" aria-label="Abrir coleção Audiovisual, dois vídeos">
-              <span class="video-cover-mark" aria-hidden="true">▶</span>
+              <img src="{{ '/assets/video/andressa-daniel-preview.webp' | relative_url }}" alt="" loading="lazy" decoding="async">
+              <span class="video-cover-mark" aria-hidden="true"></span>
               <span class="collection-topline"><span>VÍDEOS</span><span>2 vídeos</span></span>
-              <span class="collection-bottomline"><strong>Audiovisual</strong><span aria-hidden="true">↗</span></span>
+              <span class="collection-bottomline"><strong>Audiovisual</strong><span aria-hidden="true">↗︎</span></span>
             </a>
             {% include portfolio-collection.html folder="design-publicitario" slug="design-publicitario" category="design" label="DESIGN" title="Design" show_empty="true" placeholder="/assets/portfolio-design.svg" %}
             {% include portfolio-collection.html folder="marcas/talentos" slug="talentos" category="marcas" label="MARCA & COMERCIAL" title="Talentosss" %}
@@ -227,9 +227,8 @@ layout: null
         </div>
         <div id="portfolio-collections">
           {% include portfolio-panel.html folder="casamentos-eventos" slug="historias-de-amor" category="eventos" label="CASAMENTOS & EVENTOS" title="Histórias de amor" description="Encontros, detalhes e celebrações de histórias únicas." %}
-          {% include portfolio-panel.html folder="eventos/aniversarios" slug="aniversarios" category="eventos" label="EVENTOS" title="Aniversários" description="Detalhes que fazem parte das celebrações." %}
           {% include portfolio-panel.html folder="eventos/corporativo" slug="eventos-corporativos" category="eventos" label="EVENTOS & COMUNICAÇÃO" title="Eventos corporativos" description="Encontros profissionais e cobertura para produtoras e agências." %}
-          {% include portfolio-panel.html folder="ensaios/infantil" slug="infantil-familia" category="ensaios" label="ENSAIOS" title="Infantil & família" description="Memórias afetivas de cada fase da vida." %}
+          {% include portfolio-panel.html folder="ensaios/infantil" slug="infantil-familia" category="eventos ensaios" label="INFANTIL & FAMÍLIA" title="Aniversário infantil e família" description="Aniversários infantis e memórias em família, reunidos em uma só coleção." %}
           {% include portfolio-panel.html folder="ensaios/retratos-com-essencia" slug="retratos-com-essencia" category="ensaios" label="ENSAIOS" title="Estúdio" description="Retratos que revelam a beleza de ser quem se é." %}
           {% include portfolio-panel.html folder="ensaios/externo/elisa-karina" slug="elisa-karina" category="ensaios" label="ENSAIO EXTERNO" title="Elisa & Karina" description="Encontro, afeto e liberdade ao ar livre." %}
           {% include portfolio-panel.html folder="ensaios/externo/nicoly" slug="nicoly" category="ensaios" label="ENSAIO EXTERNO" title="Nicoly" description="Retratos com naturalidade e presença." %}
@@ -246,11 +245,11 @@ layout: null
             </div>
             <div class="video-grid">
               <article class="video-card">
-                <div class="video-frame"><iframe src="https://drive.google.com/file/d/1ARUL0IEDcyLyFpUS6qCqKtR-6Lo3dgGQ/preview" title="Casamento Andressa e Daniel — teaser" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+                <div class="video-frame"><button class="video-preview" type="button" data-video-src="https://drive.google.com/file/d/1ARUL0IEDcyLyFpUS6qCqKtR-6Lo3dgGQ/preview" data-video-title="Casamento Andressa e Daniel — teaser" aria-label="Carregar teaser de Andressa e Daniel"><img src="{{ '/assets/video/andressa-daniel-preview.webp' | relative_url }}" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"></span><span class="video-preview-label">Ver teaser</span></button></div>
                 <h4>Andressa &amp; Daniel</h4><p>Teaser de casamento.</p>
               </article>
               <article class="video-card">
-                <div class="video-frame video-frame-vertical"><iframe src="https://drive.google.com/file/d/1ENh3B_39x2you2QsB5gGBvQjuZhwQwBi/preview" title="Track & Field — teaser" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+                <div class="video-frame video-frame-vertical"><button class="video-preview" type="button" data-video-src="https://drive.google.com/file/d/1ENh3B_39x2you2QsB5gGBvQjuZhwQwBi/preview" data-video-title="Track & Field — teaser" aria-label="Carregar teaser da Track & Field"><img src="{{ '/assets/video/track-field-preview.webp' | relative_url }}" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"></span><span class="video-preview-label">Ver teaser</span></button></div>
                 <h4>Track &amp; Field</h4><p>Teaser audiovisual para marca.</p>
               </article>
             </div>
@@ -301,3 +300,4 @@ layout: null
   <noscript><style>.service-panel[hidden]{display:grid!important}.service-tabs{display:none!important}</style></noscript>
 </body>
 </html>
+
