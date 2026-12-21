@@ -13,8 +13,8 @@ layout: null
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261220c">
-  <script src="./script.js?v=20261220c" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261221a">
+  <script src="./script.js?v=20261221a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -204,27 +204,27 @@ layout: null
           </div>
           <!-- Uma capa por pasta; o GitHub Pages atualiza as coleções ao publicar novas imagens. -->
           <div class="collection-list">
-            {% include portfolio-collection.html folder="casamentos-eventos" slug="historias-de-amor" category="casais" label="CASAIS" title="CASAIS" %}
-            {% include portfolio-collection.html folder="eventos/corporativo" slug="eventos-corporativos" category="eventos" label="EVENTOS/ ANIV" title="EVENTOS/ ANIV" %}
-            {% include portfolio-collection.html folder="ensaios/infantil" slug="infantil-familia" category="infantil" label="INFANTIL" title="INFANTIL" cover="/assets/portfolio/ensaios/infantil/004.webp" %}
-            {% include portfolio-collection.html folder="ensaios/retratos-com-essencia" slug="retratos-com-essencia" category="estudio" label="ESTÚDIO" title="ESTÚDIO" %}
-            {% include portfolio-collection.html folder="ensaios/externo/elisa-karina" slug="elisa-karina" category="externo" label="EXTERNO" title="ELISA & KARINA" cover="/assets/portfolio/ensaios/externo/elisa-karina/004.webp" %}
-            {% include portfolio-collection.html folder="ensaios/externo/nicoly" slug="nicoly" category="externo" label="EXTERNO" title="NICOLY" %}
-            {% include portfolio-collection.html folder="ensaios/externo/eliane-e-gil" slug="eliane-e-gil" category="externo" label="EXTERNO" title="ELIANE E GIL" cover="/assets/portfolio/ensaios/externo/eliane-e-gil/010.webp" %}
-            {% include portfolio-collection.html folder="ensaios/externo/verner" slug="verner" category="externo" label="EXTERNO" title="VERNER / serur advogados" long_title="true" cover="/assets/portfolio/ensaios/externo/verner/002.webp" %}
+            {% include portfolio-collection.html folder="casamentos-eventos" slug="historias-de-amor" category="casais" label="HISTÓRIAS DE AMOR" title="CASAIS" %}
+            {% include portfolio-collection.html folder="eventos/corporativo" slug="eventos-corporativos" category="eventos" label="EVENTOS & ANIVERSÁRIOS" title="EVENTOS/ ANIV" %}
+            {% include portfolio-collection.html folder="ensaios/infantil" slug="infantil-familia" category="infantil" label="ANIVERSÁRIOS & FAMÍLIA" title="INFANTIL" cover="/assets/portfolio/ensaios/infantil/004.webp" %}
+            {% include portfolio-collection.html folder="ensaios/retratos-com-essencia" slug="retratos-com-essencia" category="estudio" label="RETRATOS" title="ESTÚDIO" %}
+            {% include portfolio-collection.html folder="ensaios/externo/elisa-karina" slug="elisa-karina" category="externo" label="ENSAIO EXTERNO" title="ELISA & KARINA" cover="/assets/portfolio/ensaios/externo/elisa-karina/004.webp" %}
+            {% include portfolio-collection.html folder="ensaios/externo/nicoly" slug="nicoly" category="externo" label="ENSAIO EXTERNO" title="NICOLY" %}
+            {% include portfolio-collection.html folder="ensaios/externo/eliane-e-gil" slug="eliane-e-gil" category="externo" label="ENSAIO EXTERNO" title="ELIANE E GIL" cover="/assets/portfolio/ensaios/externo/eliane-e-gil/010.webp" %}
+            {% include portfolio-collection.html folder="ensaios/externo/verner" slug="verner" category="externo" label="ENSAIO EXTERNO" title="VERNER / serur advogados" long_title="true" cover="/assets/portfolio/ensaios/externo/verner/002.webp" %}
             {% include portfolio-collection.html folder="marcas/psicologia-solaris" slug="psicologia-solaris" category="eventos" label="EVENTOS/ ANIV" title="SOLARIS" %}
             {% include portfolio-collection.html folder="marcas/track-field" slug="track-field" category="marcas" label="MARCAS" title="TRACK E FIELD" cover="/assets/portfolio/marcas/track-field/011.webp" %}
             {% include portfolio-collection.html folder="marcas/panda-pool" slug="panda-pool" category="marcas" label="MARCAS" title="PANDA POOL" cover="/assets/portfolio/marcas/panda-pool/003.webp" %}
-            {% include portfolio-collection.html folder="reconhecimentos" slug="reconhecimentos" category="reconhecimentos" label="Reconhecimentos" title="Reconhecimentos" cover="/assets/portfolio/reconhecimentos/002.webp" %}
+            {% include portfolio-collection.html folder="reconhecimentos" slug="reconhecimentos" category="reconhecimentos" label="TRAJETÓRIA" title="Reconhecimentos" cover="/assets/portfolio/reconhecimentos/002.webp" %}
             <a class="portfolio-collection audiovisual-collection" href="#colecao-audiovisual" data-category="audiovisual" aria-label="Abrir coleção Audiovisual, dois vídeos">
               <span class="collection-media">
                 <img src="{{ '/assets/video/andressa-daniel-preview.webp' | relative_url }}" alt="" loading="lazy" decoding="async">
                 <span class="video-cover-mark" aria-hidden="true"></span>
-                <span class="collection-topline"><span>VÍDEOS</span><span>2 vídeos</span></span>
+                <span class="collection-count">2 vídeos</span>
+                <span class="collection-copy"><span class="collection-subtitle">VÍDEOS</span><strong class="collection-title">Audiovisual</strong></span>
               </span>
-              <span class="collection-bottomline"><strong>Audiovisual</strong><span aria-hidden="true">↗︎</span></span>
             </a>
-            {% include portfolio-collection.html folder="design-publicitario" slug="design-publicitario" category="design" label="DESIGN" title="Design" show_empty="true" placeholder="/assets/portfolio-design.svg" %}
+            {% include portfolio-collection.html folder="design-publicitario" slug="design-publicitario" category="design" label="PROJETOS VISUAIS" title="Design" show_empty="true" placeholder="/assets/portfolio-design.svg" %}
           </div>
           <p id="collection-empty" class="collection-empty" role="status" hidden>Em breve, novos projetos nesta categoria.</p>
           <p class="portfolio-note">Selecione uma coleção para explorar as fotos. Novas imagens publicadas nas pastas aparecem automaticamente aqui.</p>
@@ -250,11 +250,11 @@ layout: null
             </div>
             <div class="video-grid">
               <article class="video-card">
-                <div class="video-frame"><button class="video-preview" type="button" data-video-src="https://drive.google.com/file/d/1ARUL0IEDcyLyFpUS6qCqKtR-6Lo3dgGQ/preview" data-video-title="Casamento Andressa e Daniel — teaser" aria-label="Carregar teaser de Andressa e Daniel"><img src="{{ '/assets/video/andressa-daniel-preview.webp' | relative_url }}" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"></span><span class="video-preview-label">Ver teaser</span></button></div>
+                <div class="video-frame"><button class="video-preview" type="button" data-video-src="https://drive.google.com/file/d/1ARUL0IEDcyLyFpUS6qCqKtR-6Lo3dgGQ/preview" data-video-title="Andressa & Daniel" aria-label="Assistir teaser de Andressa e Daniel no site"><img src="{{ '/assets/video/andressa-daniel-preview.webp' | relative_url }}" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"></span><span class="video-preview-label">Assistir no site</span></button></div>
                 <h4>Andressa &amp; Daniel</h4><p>Teaser de casamento.</p>
               </article>
               <article class="video-card">
-                <div class="video-frame video-frame-vertical"><button class="video-preview" type="button" data-video-src="https://drive.google.com/file/d/1ENh3B_39x2you2QsB5gGBvQjuZhwQwBi/preview" data-video-title="Track & Field — teaser" aria-label="Carregar teaser da Track & Field"><img src="{{ '/assets/video/track-field-preview.webp' | relative_url }}" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"></span><span class="video-preview-label">Ver teaser</span></button></div>
+                <div class="video-frame video-frame-vertical"><button class="video-preview" type="button" data-video-src="https://drive.google.com/file/d/1ENh3B_39x2you2QsB5gGBvQjuZhwQwBi/preview" data-video-title="Track & Field" data-video-orientation="vertical" aria-label="Assistir teaser da Track & Field no site"><img src="{{ '/assets/video/track-field-preview.webp' | relative_url }}" alt="" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true"></span><span class="video-preview-label">Assistir no site</span></button></div>
                 <h4>Track &amp; Field</h4><p>Teaser audiovisual para marca.</p>
               </article>
             </div>
@@ -298,6 +298,7 @@ layout: null
   <a class="floating-wa" href="https://wa.me/5581986394276?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Kia%20Est%C3%BAdioo%20e%20gostaria%20de%20um%20or%C3%A7amento!" target="_blank" rel="noopener noreferrer" aria-label="Conversar com o Kia Estúdioo pelo WhatsApp"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M16.03 2.67A13.2 13.2 0 0 0 4.62 22.5L2.5 30l7.72-2.03A13.29 13.29 0 1 0 16.03 2.67Zm0 24.24c-2.14 0-4.18-.61-5.94-1.77l-.43-.28-4.58 1.2 1.22-4.45-.28-.46A11.03 11.03 0 1 1 16.03 26.9Zm6.05-8.27c-.33-.17-1.95-.96-2.25-1.07-.3-.11-.52-.17-.74.17-.22.33-.85 1.07-1.04 1.28-.19.22-.38.24-.71.08-.33-.17-1.4-.52-2.67-1.65-.98-.87-1.65-1.95-1.84-2.28-.19-.33-.02-.51.14-.67.15-.15.33-.39.5-.58.17-.19.22-.33.33-.55.11-.22.06-.41-.03-.58-.08-.17-.74-1.79-1.01-2.45-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.58.08-.88.41-.3.33-1.15 1.13-1.15 2.75s1.18 3.19 1.35 3.41c.17.22 2.32 3.54 5.62 4.96.79.34 1.41.54 1.89.69.79.25 1.51.22 2.08.13.63-.09 1.95-.8 2.22-1.57.27-.77.27-1.43.19-1.57-.08-.14-.3-.22-.63-.39Z"/></svg></a>
 
   <dialog class="lightbox" id="portfolio-lightbox" aria-labelledby="lightbox-title" aria-describedby="lightbox-caption"><button class="lightbox-close" type="button" aria-label="Fechar imagem">×</button><div class="lightbox-content"><img id="lightbox-image" alt="" width="900" height="1000"><div class="lightbox-info"><span class="eyebrow">KIA ESTÚDIOO / PORTFÓLIO</span><h2 id="lightbox-title"></h2><p id="lightbox-caption"></p></div></div></dialog>
+  <dialog class="video-dialog" id="video-dialog" aria-labelledby="video-dialog-title"><button class="video-dialog-close" type="button" aria-label="Fechar vídeo">×</button><div class="video-dialog-content"><div class="video-dialog-player" id="video-dialog-player"></div><h2 id="video-dialog-title"></h2></div></dialog>
 
   <noscript><style>.service-panel[hidden]{display:grid!important}.service-tabs{display:none!important}</style></noscript>
 </body>

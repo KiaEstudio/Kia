@@ -87,6 +87,9 @@ const portfolioOverview = document.getElementById("portfolio-overview");
 const portfolioSection = document.getElementById("portfolio");
 const collectionEmpty = document.getElementById("collection-empty");
 const portfolioCards = [...document.querySelectorAll(".collection-grid .portfolio-card:not(.portfolio-placeholder)")];
+const videoDialog = document.getElementById("video-dialog");
+const videoDialogPlayer = document.getElementById("video-dialog-player");
+let previousVideoFocus = null;
 const pageSize = 12;
 
 function filterCollections(category) {
@@ -116,13 +119,7 @@ function routePortfolio(scroll = false) {
   const id = decodeURIComponent(window.location.hash.slice(1));
   const panelId = id === "colecao-aniversarios" ? "colecao-infantil-familia" : id;
   const activePanel = collectionPanels.find((panel) => panel.id === panelId);
-  if (activePanel?.id !== "colecao-audiovisual") {
-    document.querySelectorAll(".video-frame iframe").forEach((player) => {
-      const frame = player.parentElement;
-      player.remove();
-      frame.querySelector(".video-preview").hidden = false;
-    });
-  }
+  if (activePanel?.id !== "colecao-audiovisual" && videoDialog.open) videoDialog.close();
   portfolioOverview.hidden = Boolean(activePanel);
   collectionPanels.forEach((panel) => { panel.hidden = panel !== activePanel; });
   if (activePanel) {
@@ -149,15 +146,25 @@ routePortfolio(window.location.hash.startsWith("#colecao-"));
 
 document.querySelectorAll(".video-preview").forEach((button) => {
   button.addEventListener("click", () => {
+    previousVideoFocus = button;
     const player = document.createElement("iframe");
     player.src = button.dataset.videoSrc;
     player.title = button.dataset.videoTitle;
-    player.loading = "lazy";
     player.allow = "autoplay; fullscreen";
     player.allowFullscreen = true;
-    button.hidden = true;
-    button.parentElement.append(player);
+    videoDialogPlayer.classList.toggle("is-vertical", button.dataset.videoOrientation === "vertical");
+    videoDialogPlayer.replaceChildren(player);
+    document.getElementById("video-dialog-title").textContent = button.dataset.videoTitle;
+    videoDialog.showModal();
+    document.body.classList.add("has-dialog");
   });
+});
+videoDialog.querySelector(".video-dialog-close").addEventListener("click", () => videoDialog.close());
+videoDialog.addEventListener("click", (event) => { if (event.target === videoDialog) videoDialog.close(); });
+videoDialog.addEventListener("close", () => {
+  videoDialogPlayer.replaceChildren();
+  document.body.classList.remove("has-dialog");
+  previousVideoFocus?.focus();
 });
 
 // A native dialog provides Escape and keyboard focus handling. One close

@@ -17,9 +17,9 @@
 <a class="portfolio-collection{% if include.long_title == 'true' %} portfolio-collection-long{% endif %}" href="#colecao-{{ include.slug | escape }}" data-category="{{ include.category | escape }}" aria-label="Abrir coleção {{ include.title | escape }}{% if gallery_count == 0 %}, projetos em breve{% else %}, {{ gallery_count }} {% if gallery_count == 1 %}foto{% else %}fotos{% endif %}{% endif %}">
   <span class="collection-media">
     <img src="{{ cover_path | relative_url | escape }}" alt="" loading="lazy" decoding="async">
-    <span class="collection-topline"><span>{{ include.label | escape }}</span><span>{% if gallery_count == 0 %}Em breve{% else %}{{ gallery_count }} {% if gallery_count == 1 %}foto{% else %}fotos{% endif %}{% endif %}</span></span>
+    <span class="collection-count">{% if gallery_count == 0 %}Em breve{% else %}{{ gallery_count }} {% if gallery_count == 1 %}foto{% else %}fotos{% endif %}{% endif %}</span>
+    <span class="collection-copy"><span class="collection-subtitle">{{ include.label | escape }}</span><strong class="collection-title">{{ include.title | escape }}</strong></span>
   </span>
-  <span class="collection-bottomline"><strong>{{ include.title | escape }}</strong><span aria-hidden="true">↗︎</span></span>
 </a>
 {% endif %}
 
